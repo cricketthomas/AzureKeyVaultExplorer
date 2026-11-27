@@ -84,7 +84,7 @@ public partial class MainViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(IsPaneLeft))]
     //[NotifyPropertyChangedFor(nameof(IsPaneOpen))] //TODOD:
     [NotifyPropertyChangedFor(nameof(FontIconType))]
-    public partial SplitViewPanePlacement PanePlacement { get; set; } = SplitViewPanePlacement.Right;
+    public partial SplitViewPanePlacement PanePlacement { get; set; } = SplitViewPanePlacement.Left;
 
     [ObservableProperty]
     public partial string SearchQuery { get; set; } = string.Empty;
@@ -146,7 +146,7 @@ public partial class MainViewModel : ObservableObject
         SplitViewDisplay = GetSettingsValue(nameof(SplitViewDisplay), SplitViewDisplayMode.Inline);
         SplitViewWidth = _localSettings.GetValue(nameof(SplitViewWidth), 300d);
         IsPaneOpen = _localSettings.GetValue(nameof(IsPaneOpen), true);
-        PanePlacement = GetSettingsValue(nameof(PanePlacement), SplitViewPanePlacement.Right);
+        PanePlacement = GetSettingsValue(nameof(PanePlacement), SplitViewPanePlacement.Left);
 
         _dispatcher.TryEnqueue(() =>
         {

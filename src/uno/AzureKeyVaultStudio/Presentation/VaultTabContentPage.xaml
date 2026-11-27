@@ -249,11 +249,16 @@
                                 CanUserSort="True"
                                 Tag="Name" />
 
-                            <controls:DataGridTextColumn
+                            <controls:DataGridTemplateColumn
                                 x:Uid="DataGridTextColumnWhenLastModified"
-                                Binding="{Binding WhenLastModified}"
                                 CanUserSort="True"
-                                Tag="UpdatedOn" />
+                                Tag="UpdatedOn">
+                                <controls:DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate x:DataType="models:KeyVaultItemProperties">
+                                        <TextBlock Margin="8,0,0,0" Text="{x:Bind WhenLastModified, Mode=OneTime}" />
+                                    </DataTemplate>
+                                </controls:DataGridTemplateColumn.CellTemplate>
+                            </controls:DataGridTemplateColumn>
 
                             <controls:DataGridTemplateColumn
                                 x:Uid="DataGridTextColumnWhenExpires"
@@ -277,16 +282,17 @@
                             </controls:DataGridTemplateColumn>
 
                             <controls:DataGridTemplateColumn
+                                x:Name="DataGridTextColumnTags"
                                 x:Uid="DataGridTextColumnTags"
                                 Width="200"
                                 CanUserSort="True"
                                 Tag="TagValuesString">
                                 <controls:DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
+                                    <DataTemplate x:DataType="models:KeyVaultItemProperties">
                                         <ItemsRepeater
                                             Margin="8,0,0,0"
                                             IsHitTestVisible="False"
-                                            ItemsSource="{Binding TagValues}">
+                                            ItemsSource="{x:Bind TagValues, Mode=OneWay}">
                                             <ItemsRepeater.Layout>
                                                 <StackLayout Orientation="Horizontal" Spacing="2" />
                                             </ItemsRepeater.Layout>
