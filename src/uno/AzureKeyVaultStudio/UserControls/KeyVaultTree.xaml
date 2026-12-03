@@ -18,14 +18,13 @@
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <win:ResourceDictionary Source="ms-appx:///Microsoft.UI.Xaml/DensityStyles/Compact.xaml" />
+                <!--<win:ResourceDictionary Source="ms-appx:///Microsoft.UI.Xaml/DensityStyles/Compact.xaml" />-->
             </ResourceDictionary.MergedDictionaries>
 
             <MenuFlyout x:Key="TreeViewContextFlyout" x:Uid="TreeViewContextFlyout">
                 <MenuFlyoutItem
                     x:Uid="OpenInNewTabMenuFlyoutItem"
-                    Command="{x:Bind ViewModel.OpenInNewTabCommand}"
-                    CommandParameter="{Binding}">
+                    Command="{x:Bind ViewModel.OpenInNewTabCommand}">
                     <MenuFlyoutItem.Icon>
                         <FontIcon Glyph="&#xE838;" />
                     </MenuFlyoutItem.Icon>
@@ -33,8 +32,7 @@
                 <MenuFlyoutItem
                     Name="PinToQuickAccess"
                     x:Uid="PinToQuickAccessMenuFlyoutItem"
-                    Command="{x:Bind ViewModel.PinVaultToQuickAccessCommand}"
-                    CommandParameter="{Binding}">
+                    Command="{x:Bind ViewModel.PinVaultToQuickAccessCommand}">
                     <MenuFlyoutItem.Icon>
                         <FontIcon Glyph="&#xE840;" />
                     </MenuFlyoutItem.Icon>
@@ -42,8 +40,7 @@
                 <MenuFlyoutItem
                     Name="UnpinFromQuickAccess"
                     x:Uid="UnPinToQuickAccessMenuFlyoutItem"
-                    Command="{x:Bind ViewModel.RemovePinVaultToQuickAccessCommand}"
-                    CommandParameter="{Binding}">
+                    Command="{x:Bind ViewModel.RemovePinVaultToQuickAccessCommand}">
                     <MenuFlyoutItem.Icon>
                         <FontIcon Glyph="&#xE77A;" />
                     </MenuFlyoutItem.Icon>
@@ -51,8 +48,7 @@
                 <MenuFlyoutSeparator />
                 <MenuFlyoutItem
                     x:Uid="OpenInAzureMenuFlyoutItem"
-                    Command="{x:Bind ViewModel.OpenInAzureCommand}"
-                    CommandParameter="{Binding}">
+                    Command="{x:Bind ViewModel.OpenInAzureCommand}">
                     <MenuFlyoutItem.Icon>
                         <FontIcon Glyph="&#xE72D;" />
                     </MenuFlyoutItem.Icon>
@@ -142,6 +138,8 @@
                 x:Name="SearchTextBox"
                 x:Uid="SearchTextBox"
                 Grid.Row="1"
+                MinHeight="30"
+                MaxHeight="30"
                 skia:Height="30"
                 skia:MaxHeight="30"
                 skia:MinHeight="30"
@@ -180,7 +178,15 @@
                 Expanding="KeyVaultTreeView_Expanding"
                 ItemTemplate="{StaticResource TreeNodeTemplate}"
                 ItemsSource="{x:Bind ViewModel.TreeDataSource, Mode=TwoWay}"
-                SelectedItem="{x:Bind ViewModel.SelectedItem, Mode=TwoWay}" />
+                SelectedItem="{x:Bind ViewModel.SelectedItem, Mode=TwoWay}">
+                <TreeView.Resources>
+                    <ResourceDictionary>
+                        <ResourceDictionary.MergedDictionaries>
+                            <win:ResourceDictionary Source="ms-appx:///Microsoft.UI.Xaml/DensityStyles/Compact.xaml" />
+                        </ResourceDictionary.MergedDictionaries>
+                    </ResourceDictionary>
+                </TreeView.Resources>
+            </TreeView>
         </ScrollViewer>
     </Grid>
 
