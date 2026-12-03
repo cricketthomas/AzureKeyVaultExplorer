@@ -4,6 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:controls="using:CommunityToolkit.WinUI.Controls"
     xmlns:converters="using:CommunityToolkit.WinUI.Converters"
+    xmlns:desktop="http://uno.ui/desktop"
     xmlns:local="using:AzureKeyVaultStudio.Presentation"
     xmlns:macos="http://uno.ui/macos"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -13,9 +14,8 @@
     xmlns:win="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     Background="{ThemeResource SolidBackgroundFillColorBaseBrush}"
     NavigationCacheMode="Required"
-    mc:Ignorable="macos skia">
+    mc:Ignorable="macos skia desktop">
 
-    <!--  Background=""  -->
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="*" />
@@ -35,7 +35,7 @@
 
             <SplitView.Pane>
                 <Grid Margin="0,0,0,0" Background="{ThemeResource SolidBackgroundFillColorQuarternaryBrush}">
-                    <StackPanel
+                    <win:StackPanel
                         x:Name="AboveTreeViewArea"
                         Width="{x:Bind MainSplitView.OpenPaneLength, Mode=OneWay}"
                         HorizontalAlignment="Left"
@@ -47,7 +47,7 @@
                             HorizontalAlignment="Left"
                             CacheMode="BitmapCache"
                             Source="/Assets/Images/AppIconSmall.png" />
-                    </StackPanel>
+                    </win:StackPanel>
 
                     <Grid
                         Margin="0,39,0,0"

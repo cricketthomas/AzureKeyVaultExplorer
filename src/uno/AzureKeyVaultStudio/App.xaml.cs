@@ -220,7 +220,7 @@ public partial class App : Application
 
     private static void EnsureEarlyWindow(Window window)
     {
-#if WINDOWS
+#if WINDOWS && !__DESKTOP__
         window.AppWindow.MoveAndResize(new RectInt32 { Width = 1100, Height = 640, X = 250, Y = 250 });
         if (AppWindowTitleBar.IsCustomizationSupported())
         {

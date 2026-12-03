@@ -27,6 +27,7 @@ public sealed partial class MainPage : Page
 
         //AboveTreeViewArea.Loaded += (s, e) => UpdateDraggableRegion();
         SizeChanged += (_, _) => UpdateDraggableRegion();
+#if WINDOWS && !__DESKTOP__
         AboveTreeViewArea.SizeChanged += (s, e) => UpdateDraggableRegion();
         VaultTabsControl.CustomDragRegionTabViewFooter.Loaded += (_, _) => UpdateDraggableRegion();
         //AboveTreeViewArea.SizeChanged += (_, _) => UpdateDraggableRegion();
@@ -39,13 +40,13 @@ public sealed partial class MainPage : Page
         {
             UpdateDraggableRegion();
         });
-
+#endif
         WeakReferenceMessenger.Default.Register<TitleBarChangedMessage>(this, (r, m) => UpdateTitleBar(m.Value.Item1, m.Value.Item2));
     }
 
     private void UpdateTitleBar(FrameworkElement backButtonPassthrough, FrameworkElement dragRegion)
     {
-#if WINDOWS
+#if WINDOWS && !__DESKTOP__
         if (_nonClientPointerSource is null)
             return;
         var backButtonRect = GetWindowRect(backButtonPassthrough);
@@ -74,10 +75,8 @@ public sealed partial class MainPage : Page
 
     private void UpdateDraggableRegion()
     {
-        if (_nonClientPointerSource is null ||
-            AboveTreeViewArea is null ||
-            VaultTabsControl?.CustomDragRegionTabViewFooter is null ||
-            _appWindow is null)
+#if WINDOWS && !__DESKTOP__
+        if (_nonClientPointerSource is null || AboveTreeViewArea is null || VaultTabsControl?.CustomDragRegionTabViewFooter is null || _appWindow is null)
             return;
         try
         {
@@ -101,6 +100,7 @@ public sealed partial class MainPage : Page
         {
             Debug.Write("unsupported config");
         }
+#endif
     }
 
     private void _appWindow_Closing(AppWindow sender, AppWindowClosingEventArgs args)

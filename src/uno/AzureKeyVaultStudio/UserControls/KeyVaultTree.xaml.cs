@@ -21,19 +21,19 @@ public sealed partial class KeyVaultTree : UserControl
         InitializeComponent();
         DataContextChanged += OnDataContextChanged;
         keyVaultMenuFlyout = Resources["TreeViewContextFlyout"] as MenuFlyout;
-#if HAS_UNO
         var flyout = Resources["TreeViewContextFlyout"] as MenuFlyout;
-        flyout.DataContext = null;
         flyout.Opening += (s, e) =>
         {
-            if (DataContext is KeyVaultTreeViewModel viewModel)
+            if (ViewModel is { } viewModel)
             {
                 var node = (flyout.Target as FrameworkElement)?.DataContext as KvTreeNodeModel
                     ?? viewModel.SelectedItem as KvTreeNodeModel;
-                flyout.DataContext = node;
+                foreach (var item in flyout.Items.OfType<MenuFlyoutItem>())
+                {
+                    item.CommandParameter = node;
+                }
             }
         };
-#endif
     }
 
     private void OnDataContextChanged(FrameworkElement sender, DataContextChangedEventArgs args)

@@ -24,8 +24,7 @@
             <MenuFlyout x:Key="TreeViewContextFlyout" x:Uid="TreeViewContextFlyout">
                 <MenuFlyoutItem
                     x:Uid="OpenInNewTabMenuFlyoutItem"
-                    Command="{x:Bind ViewModel.OpenInNewTabCommand}"
-                    CommandParameter="{Binding}">
+                    Command="{x:Bind ViewModel.OpenInNewTabCommand}">
                     <MenuFlyoutItem.Icon>
                         <FontIcon Glyph="&#xE838;" />
                     </MenuFlyoutItem.Icon>
@@ -33,8 +32,7 @@
                 <MenuFlyoutItem
                     Name="PinToQuickAccess"
                     x:Uid="PinToQuickAccessMenuFlyoutItem"
-                    Command="{x:Bind ViewModel.PinVaultToQuickAccessCommand}"
-                    CommandParameter="{Binding}">
+                    Command="{x:Bind ViewModel.PinVaultToQuickAccessCommand}">
                     <MenuFlyoutItem.Icon>
                         <FontIcon Glyph="&#xE840;" />
                     </MenuFlyoutItem.Icon>
@@ -42,8 +40,7 @@
                 <MenuFlyoutItem
                     Name="UnpinFromQuickAccess"
                     x:Uid="UnPinToQuickAccessMenuFlyoutItem"
-                    Command="{x:Bind ViewModel.RemovePinVaultToQuickAccessCommand}"
-                    CommandParameter="{Binding}">
+                    Command="{x:Bind ViewModel.RemovePinVaultToQuickAccessCommand}">
                     <MenuFlyoutItem.Icon>
                         <FontIcon Glyph="&#xE77A;" />
                     </MenuFlyoutItem.Icon>
@@ -51,8 +48,7 @@
                 <MenuFlyoutSeparator />
                 <MenuFlyoutItem
                     x:Uid="OpenInAzureMenuFlyoutItem"
-                    Command="{x:Bind ViewModel.OpenInAzureCommand}"
-                    CommandParameter="{Binding}">
+                    Command="{x:Bind ViewModel.OpenInAzureCommand}">
                     <MenuFlyoutItem.Icon>
                         <FontIcon Glyph="&#xE72D;" />
                     </MenuFlyoutItem.Icon>

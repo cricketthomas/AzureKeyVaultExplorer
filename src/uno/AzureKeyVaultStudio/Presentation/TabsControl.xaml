@@ -4,6 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:controls="using:Microsoft.UI.Xaml.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:desktop="http://uno.ui/desktop"
     xmlns:local="using:AzureKeyVaultStudio.Presentation"
     xmlns:macos="http://uno.ui/macos"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -14,7 +15,7 @@
     x:Name="VaultTabsUserControl"
     d:DesignHeight="300"
     d:DesignWidth="400"
-    mc:Ignorable="d skia">
+    mc:Ignorable="d skia desktop">
 
 
     <UserControl.Resources>
@@ -75,7 +76,7 @@
             TabItemsSource="{x:Bind ViewModel.Tabs}"
             TabWidthMode="Equal">
             <TabView.TabStripHeader>
-                <Grid MinHeight="40">
+                <win:Grid MinHeight="40">
                     <ImageIcon
                         x:Name="TabStripHeaderIcon"
                         Width="18"
@@ -83,7 +84,7 @@
                         VerticalAlignment="Center"
                         CacheMode="BitmapCache"
                         Source="/Assets/Images/AppIconSmall.png" />
-                </Grid>
+                </win:Grid>
             </TabView.TabStripHeader>
             <TabView.TabStripFooter>
                 <Grid x:Name="CustomDragRegion" MinWidth="188" />
@@ -92,7 +93,7 @@
         <Grid
             x:Name="Toolbar"
             Grid.Row="1"
-            Margin="5,5,0,5"
+            Margin="5"
             Background="{ThemeResource LayerOnAcrylicFillColorDefaultBrush}"
             BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
             BorderThickness="1"

@@ -33,7 +33,7 @@ public sealed partial class OverrideTitlebar : UserControl
         Loaded += OnLoaded;
         Unloaded += OnUnloaded;
         SizeChanged += (_, e) => {
-#if WINDOWS
+#if WINDOWS && !__DESKTOP__
             if (IsLoaded)
             {
                 WeakReferenceMessenger.Default.Send(message: new TitleBarChangedMessage(BackButton, DefaultTitleBar));
