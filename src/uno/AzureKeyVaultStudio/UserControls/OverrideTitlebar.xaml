@@ -2,8 +2,13 @@
     x:Class="AzureKeyVaultStudio.UserControls.OverrideTitlebar"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:animatedvisuals="using:Microsoft.UI.Xaml.Controls.AnimatedVisuals">
-    <StackPanel
+    xmlns:animatedvisuals="using:Microsoft.UI.Xaml.Controls.AnimatedVisuals"
+    xmlns:desktop="http://uno.ui/desktop"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:win="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    mc:Ignorable="desktop">
+
+    <win:StackPanel
         x:Name="DefaultTitleBar"
         Height="32"
         Padding="4,0,0,0"
@@ -40,20 +45,21 @@
             FontSize="12"
             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
             Text="{x:Bind SecondaryTitle, Mode=OneWay}" />
-    </StackPanel>
-    <!--<TitleBar
+    </win:StackPanel>
+
+    <!--  this seems completely backwards, using my OWN titlebar on winui, and native titlebar on skia targets (macOS) this is because of a crash on winui with the titlebar  -->
+    <desktop:TitleBar
         x:Name="DefaultTitleBar"
         Title="Key Vault Explorer for Azure"
         AutoRefreshDragRegions="False"
-
         BackRequested="DefaultTitleBar_BackRequested"
         IsBackButtonEnabled="True"
         IsBackButtonVisible="{x:Bind IsBackButtonVisible, Mode=OneWay}"
         RequestedTheme="Default"
         Subtitle="{x:Bind SecondaryTitle, Mode=OneWay}">
-        <TitleBar.IconSource>
+        <desktop:TitleBar.IconSource>
             <ImageIconSource ImageSource="/Assets/Images/AppIcon.png" />
-        </TitleBar.IconSource>
-    </TitleBar>-->
+        </desktop:TitleBar.IconSource>
+    </desktop:TitleBar>
 
 </UserControl>

@@ -17,28 +17,6 @@ public partial class App : Application
     public App()
     {
         this.InitializeComponent();
-
-        //#if DEBUG
-        //        AppDomain.CurrentDomain.FirstChanceException += (_, e) =>
-        //        {
-        //            Debug.WriteLine($"[FirstChance] {e.Exception.GetType().FullName}: {e.Exception.Message}");
-        //            Debug.WriteLine(e.Exception.StackTrace);
-        //        };
-
-        //        TaskScheduler.UnobservedTaskException += (sender, e) =>
-        //        {
-        //            Console.WriteLine("Unobserved exception caught!");
-        //            foreach (var ex in e.Exception.Flatten().InnerExceptions)
-        //                Console.WriteLine(ex);
-        //            e.SetObserved();
-        //        };
-
-        //        UnhandledException += (sender, args) =>
-        //        {
-        //            Debug.WriteLine($"[Unhandled] {args.Exception}");
-        //            args.Handled = true;
-        //        };
-        //#endif
     }
 
     public Window? MainWindow { get; private set; }
@@ -226,8 +204,8 @@ public partial class App : Application
         {
             window.ExtendsContentIntoTitleBar = true;
             window.AppWindow.TitleBar.ExtendsContentIntoTitleBar = true;
-            //window.AppWindow.TitleBar.PreferredTheme = TitleBarTheme.UseDefaultAppMode;
-            window.AppWindow.TitleBar.ButtonForegroundColor = Colors.LightSlateGray;
+            window.AppWindow.TitleBar.PreferredTheme = TitleBarTheme.UseDefaultAppMode;
+            window.AppWindow.TitleBar.ButtonForegroundColor = Colors.Gray;
         }
         window.SystemBackdrop = new MicaBackdrop()
         {

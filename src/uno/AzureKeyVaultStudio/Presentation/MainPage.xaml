@@ -6,7 +6,6 @@
     xmlns:converters="using:CommunityToolkit.WinUI.Converters"
     xmlns:desktop="http://uno.ui/desktop"
     xmlns:local="using:AzureKeyVaultStudio.Presentation"
-    xmlns:macos="http://uno.ui/macos"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:skia="http://uno.ui/not_win"
     xmlns:triggers="using:CommunityToolkit.WinUI"
@@ -14,7 +13,7 @@
     xmlns:win="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     Background="{ThemeResource SolidBackgroundFillColorBaseBrush}"
     NavigationCacheMode="Required"
-    mc:Ignorable="macos skia desktop">
+    mc:Ignorable="skia desktop">
 
     <Grid>
         <Grid.RowDefinitions>

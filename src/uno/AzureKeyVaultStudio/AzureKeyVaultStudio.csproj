@@ -60,14 +60,14 @@
     <GenerateTestArtifacts>True</GenerateTestArtifacts>
     <AppxBundle>Never</AppxBundle>
     <HoursBetweenUpdateChecks>0</HoursBetweenUpdateChecks>
-    <!--<PackageCertificateThumbprint>3F71B8AACE1D46D0CF91BAF4E6EC1632E338BF77</PackageCertificateThumbprint>
-    <PackageCertificateKeyFile>AzureKeyVaultStudio_TemporaryKey.pfx</PackageCertificateKeyFile>-->
+    <PackageCertificateThumbprint>8921DD00778A9A7A0C97964360C5DCA038945DD6</PackageCertificateThumbprint>
+    <PackageCertificateKeyFile>AzureKeyVaultStudio_TemporaryKey.pfx</PackageCertificateKeyFile>
   </PropertyGroup>
 
 
   <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0-windows10.0.26100'">
     <SelfContained>false</SelfContained>
-    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+     <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained> 
     <PublishAot>false</PublishAot>
     <PublishReadyToRun>true</PublishReadyToRun>
     <TieredCompilation Condition="'$(Configuration)' == 'Release'">true</TieredCompilation>
@@ -81,7 +81,7 @@
     <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
     <DebugSymbols Condition="'$(Configuration)' == 'Release'">false</DebugSymbols>
     <NoWarn>$(NoWarn);IL2104</NoWarn>
-    <WinAppSdkVersion>2.7.0</WinAppSdkVersion>
+    <WinAppSdkVersion>2.7.1-experimental</WinAppSdkVersion>
     <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
     <!--<EnableMsixTooling>true</EnableMsixTooling>
     <WindowsPackageType>MSIX</WindowsPackageType>-->
