@@ -49,6 +49,7 @@
 
     <!--  this seems completely backwards, using my OWN titlebar on winui, and native titlebar on skia targets (macOS) this is because of a crash on winui with the titlebar  -->
     <desktop:TitleBar
+        Margin="-70,0,0,0"
         x:Name="DefaultTitleBar"
         Title="Key Vault Explorer for Azure"
         AutoRefreshDragRegions="False"

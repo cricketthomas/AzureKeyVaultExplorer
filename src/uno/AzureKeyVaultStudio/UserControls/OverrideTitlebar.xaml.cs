@@ -73,13 +73,13 @@ public sealed partial class OverrideTitlebar : UserControl
     {
         WeakReferenceMessenger.Default.Unregister<NavigationBackRequestedMessage>(this);
 #if DESKTOP
-        if (OperatingSystem.IsMacOS()){
-        var window = (Application.Current as App)?.MainWindow;
-        if (window is null) return;
-        Debug.WriteLine("Loaded titlebar changed");
-        window.ExtendsContentIntoTitleBar = false;
-        window.AppWindow.TitleBar.ExtendsContentIntoTitleBar = false;
-        }
+        // if (OperatingSystem.IsMacOS()){
+        // var window = (Application.Current as App)?.MainWindow;
+        // if (window is null) return;
+        // Debug.WriteLine("Loaded titlebar changed");
+        // window.ExtendsContentIntoTitleBar = false;
+        // window.AppWindow.TitleBar.ExtendsContentIntoTitleBar = false;
+        // }
 #endif
     }
 

@@ -11,19 +11,27 @@
     xmlns:triggers="using:CommunityToolkit.WinUI"
     xmlns:uc="using:AzureKeyVaultStudio.UserControls"
     xmlns:win="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    Background="{ThemeResource SolidBackgroundFillColorBaseBrush}"
     NavigationCacheMode="Required"
+                            Background="{ThemeResource BaseBackgroundBrush}"
+
     mc:Ignorable="skia desktop">
 
     <Grid>
         <Grid.RowDefinitions>
+            <RowDefinition Height="32" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
+        <uc:OverrideTitlebar IsBackButtonVisible="False" Grid.Row="0" win:Visibility="Collapsed" 
+                        Background="{ThemeResource BaseBackgroundBrush}"
+
+            
+             />
+
         <SplitView
             x:Name="MainSplitView"
-            Grid.Row="0"
+            Grid.Row="1"
             Background="{ThemeResource SolidBackgroundFillColorQuarternaryBrush}"
             DisplayMode="{x:Bind ViewModel.SplitViewDisplay, Mode=TwoWay}"
             IsPaneOpen="{x:Bind ViewModel.IsPaneOpen, Mode=TwoWay}"
@@ -147,10 +155,9 @@
                 <local:TabsControl x:Name="VaultTabsControl" />
             </SplitView.Content>
 
-
         </SplitView>
 
-        <uc:StatusBarControl Grid.Row="2" />
+        <uc:StatusBarControl Grid.Row="2" desktop:Margin="6,0,6,0" />
 
         <VisualStateManager.VisualStateGroups>
             <VisualStateGroup>
