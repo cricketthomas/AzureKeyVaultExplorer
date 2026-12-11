@@ -26,7 +26,8 @@
             skia:Margin="6,0,0,0"
             win:Margin="4,0,0,0"
             RelativePanel.AlignLeftWithPanel="True"
-            Text="{x:Bind ViewModel.ItemCount, Mode=OneWay}" />
+            Text="{x:Bind ViewModel.ItemCount, Mode=OneWay}"
+            Visibility="{x:Bind IsItemsCountVisible, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
 
         <toolkit:SwitchPresenter RelativePanel.AlignRightWithPanel="True" Value="{x:Bind ViewModel.Claims, Mode=OneWay}">
             <toolkit:Case Value="{x:Null}">

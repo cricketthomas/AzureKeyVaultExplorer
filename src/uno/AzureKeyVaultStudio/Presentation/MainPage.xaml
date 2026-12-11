@@ -11,27 +11,19 @@
     xmlns:triggers="using:CommunityToolkit.WinUI"
     xmlns:uc="using:AzureKeyVaultStudio.UserControls"
     xmlns:win="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    Background="{ThemeResource BaseBackgroundBrush}"
     NavigationCacheMode="Required"
-                            Background="{ThemeResource BaseBackgroundBrush}"
-
     mc:Ignorable="skia desktop">
 
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="32" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <uc:OverrideTitlebar IsBackButtonVisible="False" Grid.Row="0" win:Visibility="Collapsed" 
-                        Background="{ThemeResource BaseBackgroundBrush}"
-
-            
-             />
-
         <SplitView
             x:Name="MainSplitView"
-            Grid.Row="1"
+            Grid.Row="0"
             Background="{ThemeResource SolidBackgroundFillColorQuarternaryBrush}"
             DisplayMode="{x:Bind ViewModel.SplitViewDisplay, Mode=TwoWay}"
             IsPaneOpen="{x:Bind ViewModel.IsPaneOpen, Mode=TwoWay}"
@@ -148,7 +140,6 @@
 
                     </Grid>
                 </Grid>
-
             </SplitView.Pane>
 
             <SplitView.Content>
@@ -157,7 +148,10 @@
 
         </SplitView>
 
-        <uc:StatusBarControl Grid.Row="2" desktop:Margin="6,0,6,0" />
+        <uc:StatusBarControl
+            x:Name="StatusBarControl"
+            Grid.Row="1"
+            IsItemsCountVisible="True" />
 
         <VisualStateManager.VisualStateGroups>
             <VisualStateGroup>
@@ -176,6 +170,27 @@
                     </VisualState.StateTriggers>
                     <VisualState.Setters>
                         <Setter Target="AboveTreeViewArea.Visibility" Value="Collapsed" />
+                    </VisualState.Setters>
+                </VisualState>
+
+
+            </VisualStateGroup>
+            <VisualStateGroup x:Name="ItemsCountStates">
+                <VisualState x:Name="ItemsCountStateEmpty">
+                    <VisualState.StateTriggers>
+                        <triggers:IsEqualStateTrigger Value="{x:Bind VaultTabsControl.ViewModel.Tabs.Count, Mode=OneWay}" To="0" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="StatusBarControl.IsItemsCountVisible" Value="False" />
+                    </VisualState.Setters>
+                </VisualState>
+
+                <VisualState x:Name="ItemsCountStateNotEmpty">
+                    <VisualState.StateTriggers>
+                        <triggers:IsNotEqualStateTrigger Value="{x:Bind VaultTabsControl.ViewModel.Tabs.Count, Mode=OneWay}" To="0" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="StatusBarControl.IsItemsCountVisible" Value="True" />
                     </VisualState.Setters>
                 </VisualState>
             </VisualStateGroup>
