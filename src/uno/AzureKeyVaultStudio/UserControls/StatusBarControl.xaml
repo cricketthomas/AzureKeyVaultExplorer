@@ -6,11 +6,12 @@
     xmlns:local="using:AzureKeyVaultStudio.UserControls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:skia="http://uno.ui/not_win"
+    xmlns:desktop="http://uno.ui/desktop"
     xmlns:toolkit="using:CommunityToolkit.WinUI.Controls"
     xmlns:win="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     d:DesignHeight="300"
     d:DesignWidth="400"
-    mc:Ignorable="skia d">
+    mc:Ignorable="skia d desktop">
 
 
     <RelativePanel
@@ -24,6 +25,7 @@
         <TextBlock
             Name="ItemCount"
             skia:Margin="6,0,0,0"
+            desktop:Margin="8,0,0,0"
             win:Margin="4,0,0,0"
             RelativePanel.AlignLeftWithPanel="True"
             Text="{x:Bind ViewModel.ItemCount, Mode=OneWay}"
@@ -39,6 +41,7 @@
             <toolkit:Case IsDefault="True">
                 <StackPanel
                     skia:Margin="0,0,6,0"
+                    desktop:Margin="0,0,8,0"
                     win:Margin="0,0,4,0"
                     Orientation="Horizontal"
                     Spacing="4">
