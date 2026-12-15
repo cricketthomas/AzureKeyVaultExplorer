@@ -135,10 +135,7 @@ public partial class SettingsViewModel : ObservableRecipient
     [RelayCommand]
     public async Task ToggleThemeChangeAsync(AppTheme theme)
     {
-        Task.Run(async() =>
-        {
-            await _themeService.SetThemeAsync(theme);
-        });
+        await _themeService.SetThemeAsync(theme);
     }
 
     private void LoadSettings()
