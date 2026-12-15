@@ -60,7 +60,7 @@ jobs:
           if ([string]::IsNullOrWhiteSpace($version)) {
             $version = "$major.$minor.${{ github.run_number }}"
           }
-          elseif ($version -notmatch '^\d+(?:\.\d+){2,3}$') {
+          elseif ($version -notmatch '^\d+(?:\.\d+){2,3}(?:-[A-Za-z0-9.-]+)?$') {
             throw "Version '$versionInput' is not in the expected format. Use 2.2.0, 2.2.0.0, or leave it empty to use the major/minor values plus the GitHub run number."
           }
 
