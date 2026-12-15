@@ -62,6 +62,7 @@ public sealed partial class OverrideTitlebar : UserControl
    if (OperatingSystem.IsMacOS()){
         Debug.WriteLine("Loaded titlebar changed");
         if (!IsLoaded) return;
+        DefaultTitleBar.Margin = new Thickness(-70,0,0,0);
         window.SetTitleBar(DefaultTitleBar);
         window.ExtendsContentIntoTitleBar = true;
         window.AppWindow.TitleBar.ExtendsContentIntoTitleBar = true;
