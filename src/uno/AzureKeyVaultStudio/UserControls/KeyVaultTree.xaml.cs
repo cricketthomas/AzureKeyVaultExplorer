@@ -41,10 +41,6 @@ public sealed partial class KeyVaultTree : UserControl
 #if HAS_UNO_SKIA
     Bindings.Update();
 #endif
-
-        if (ViewModel?.RefreshCommand is null || ViewModel.HasFetchedData)
-            return;
-
         if (ViewModel?.RefreshCommand is null || ViewModel.HasFetchedData)
         {
             return;
