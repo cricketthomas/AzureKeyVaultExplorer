@@ -22,6 +22,10 @@ namespace AzureKeyVaultStudio.Presentation.ViewModels;
 
 public partial class VaultViewModel : ObservableRecipient, IDisposable
 {
+
+    private const int AppWindowWidth = 640;
+    private const int AppWindowHeight = 680;
+
     private VaultService? _vaultService;
     private IDispatcher? _dispatcher;
     private ILocalSettingsService? _localSettings;
@@ -204,11 +208,11 @@ public partial class VaultViewModel : ObservableRecipient, IDisposable
                 Enabled = true
             }
         };
-        var childWindow = new SharedWindow()
+        var childWindow = new SharedWindow
         {
             Title = _localizer["NewSecret"] ?? "New Secret",
         };
-        childWindow.Content = new NewItem()
+        childWindow.Content = new NewItem
         {
             DataContext = vm,
             ParentWindow = childWindow,
@@ -216,9 +220,9 @@ public partial class VaultViewModel : ObservableRecipient, IDisposable
         
      
         if (OperatingSystem.IsMacOS())
-            ResizeWindowScaled(childWindow.AppWindow, 640, 680);
+            ResizeWindowScaled(childWindow.AppWindow, AppWindowWidth, AppWindowHeight);
         else
-            childWindow.AppWindow.Resize(new SizeInt32 { Width = 640, Height = 680 });
+            childWindow.AppWindow.Resize(new SizeInt32 { Width = AppWindowWidth, Height = AppWindowHeight });
 
 
         //SystemThemeHelper.SetApplicationTheme(childWindow.Content.XamlRoot, ElementTheme.Light);

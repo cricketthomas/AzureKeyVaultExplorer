@@ -67,7 +67,7 @@ public sealed partial class VaultTabContentPage : Page
         {
             // hack, bug in uno WCT version, not highlighing the row on double click, so we get the item from the event args.
 #if HAS_UNO_SKIA
-           if(e.OriginalSource is UIElement {} elem)
+           if (e.OriginalSource is FrameworkElement elem)
                 selectedItem = elem.DataContext as KeyVaultItemProperties;
 #endif
             e.Handled = true;

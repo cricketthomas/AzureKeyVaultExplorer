@@ -1,35 +1,16 @@
-using System.Diagnostics;
 using AzureKeyVaultStudio.Messages;
+using System.Diagnostics;
 using CommunityToolkit.Mvvm.Messaging;
-using Microsoft.UI.Dispatching;
-using Microsoft.UI.Windowing;
-using Microsoft.UI.Xaml.Input;
-
-// The User Control item template is documented at https://go.microsoft.com/fwlink/?LinkId=234236
 
 namespace AzureKeyVaultStudio.UserControls;
 
 public sealed partial class OverrideTitlebar : UserControl
 {
-    public static readonly DependencyProperty IsBackButtonVisibleProperty =
-        DependencyProperty.Register(
-            nameof(IsBackButtonVisible),
-            typeof(bool),
-            typeof(OverrideTitlebar),
-            new PropertyMetadata(default(OverrideTitlebar)));
-
     public bool IsBackButtonVisible
     {
         get => (bool)GetValue(IsBackButtonVisibleProperty);
         set => SetValue(IsBackButtonVisibleProperty, value);
     }
-
-    public static readonly DependencyProperty SecondaryTitleProperty =
-        DependencyProperty.Register(
-            nameof(SecondaryTitle),
-            typeof(string),
-            typeof(OverrideTitlebar),
-            new PropertyMetadata(default(OverrideTitlebar)));
 
     public string SecondaryTitle
     {
@@ -37,54 +18,79 @@ public sealed partial class OverrideTitlebar : UserControl
         set => SetValue(SecondaryTitleProperty, value);
     }
 
-    private AppWindow? _appWindow;
+    public static readonly DependencyProperty IsBackButtonVisibleProperty =
+    DependencyProperty.Register(nameof(IsBackButtonVisible), typeof(bool),
+        typeof(OverrideTitlebar), new PropertyMetadata(false));
+
+    public static readonly DependencyProperty SecondaryTitleProperty =
+        DependencyProperty.Register(nameof(SecondaryTitle), typeof(string),
+            typeof(OverrideTitlebar), new PropertyMetadata(string.Empty));
 
     public OverrideTitlebar()
     {
         this.InitializeComponent();
-        _appWindow = (Application.Current as App)?.MainWindow?.AppWindow;
-        if (_appWindow is not null)
+        Loaded += OnLoaded;
+        Unloaded += OnUnloaded;
+        SizeChanged += (_, e) =>
         {
-            if (!string.IsNullOrWhiteSpace(SecondaryTitle))
-                _appWindow.Title = SecondaryTitle;
-        }
+#if WINDOWS && !__DESKTOP__
+            if (IsLoaded)
+            {
+                WeakReferenceMessenger.Default.Send(message: new TitleBarChangedMessage(BackButton, DefaultTitleBar));
+                Debug.WriteLine("Loaded titlebar size changed");
+            }
+#endif
+        };
+    }
 
-        WeakReferenceMessenger.Default.Register<NavigationBackRequestedMessage>(this, async (r, m) => await GoBack());
-        this.Unloaded += OnUnloaded;
+    private void OnLoaded(object sender, RoutedEventArgs e)
+    {
+        var window = (Application.Current as App)?.MainWindow;
+        if (window is null) return;
+
+        if (!string.IsNullOrWhiteSpace(SecondaryTitle))
+            window.Title = SecondaryTitle;
+
+#if WINDOWS
+        WeakReferenceMessenger.Default.Send(message: new TitleBarChangedMessage(BackButton, DefaultTitleBar));
+        Debug.WriteLine("Loaded titlebar changed");
+        //if (!IsLoaded) return;
+        //window.SetTitleBar(DefaultTitleBar);
+        //TitleBar.SetIsDragRegion(BackButton, false);
+#endif
+#if DESKTOP
+   if (OperatingSystem.IsMacOS()){
+        Debug.WriteLine("Loaded titlebar changed");
+        if (!IsLoaded) return;
+        DefaultTitleBar.Margin = new Thickness(-70,0,0,0);
+        window.SetTitleBar(DefaultTitleBar);
+        window.ExtendsContentIntoTitleBar = true;
+        window.AppWindow.TitleBar.ExtendsContentIntoTitleBar = true;
+        }
+#endif
     }
 
     private void OnUnloaded(object sender, RoutedEventArgs e)
     {
         WeakReferenceMessenger.Default.Unregister<NavigationBackRequestedMessage>(this);
+#if DESKTOP
+        // if (OperatingSystem.IsMacOS()){
+        // var window = (Application.Current as App)?.MainWindow;
+        // if (window is null) return;
+        // Debug.WriteLine("Loaded titlebar changed");
+        // window.ExtendsContentIntoTitleBar = false;
+        // window.AppWindow.TitleBar.ExtendsContentIntoTitleBar = false;
+        // }
+#endif
     }
 
-    private async void BackButton_Click(object sender, RoutedEventArgs e)
+    private void BackButton_Click(object sender, RoutedEventArgs e)
     {
-        await GoBack();
+        WeakReferenceMessenger.Default.Send(message: new NavigationBackRequestedMessage());
     }
 
-    private async void DefaultTitleBar_BackRequested(TitleBar sender, object args)
+    private void DefaultTitleBar_BackRequested(TitleBar sender, object args)
     {
-        await GoBack();
-    }
-
-    private async Task GoBack()
-    {
-        if (!this.IsLoaded || XamlRoot == null)
-            return;
-
-        var navigator = this.Navigator();
-        if (navigator == null)
-            return;
-
-        try
-        {
-            if (await navigator.CanGoBack())
-                await navigator.NavigateBackAsync(this);
-        }
-        catch (Exception ex)
-        {
-            Debug.Write($"Failed to navigate back {ex.Message}", ex.StackTrace);
-        }
+        WeakReferenceMessenger.Default.Send(new NavigationBackRequestedMessage());
     }
 }
