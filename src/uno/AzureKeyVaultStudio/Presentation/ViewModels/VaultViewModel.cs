@@ -208,7 +208,7 @@ public partial class VaultViewModel : ObservableRecipient, IDisposable
                 Enabled = true
             }
         };
-        var childWindow = new SharedWindow()
+        var childWindow = new SharedWindow
         {
             Title = _localizer["NewSecret"] ?? "New Secret",
         };
